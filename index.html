@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuoteJourney | Random Quotes</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Remix Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+                    NAVBAR
+===================================================== -->
+
+    <header class="navbar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="ri-book-3-fill"></i>
+
+            </div>
+
+            <span>
+                Quote<span class="blue">Journey</span>
+            </span>
+
+        </div>
+
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links" id="navLinks">
+
+
+            <a href="#home" class="nav-link active">
+
+                <i class="ri-home-5-line"></i>
+
+                Home
+
+            </a>
+
+
+
+            <!-- JOURNEY -->
+
+            <div class="journey-dropdown">
+
+
+                <button class="journey-button" id="journeyButton">
+
+                    <i class="ri-compass-3-line"></i>
+
+                    Journey
+
+                    <i class="ri-arrow-down-s-line"></i>
+
+                </button>
+
+
+
+                <div class="journey-menu">
+
+
+                    <div class="menu-title">
+
+                        EXPLORE JOURNEYS
+
+                    </div>
+
+
+                    <button data-category="all">
+
+                        <i class="ri-apps-line"></i>
+
+                        All Quotes
+
+                    </button>
+
+
+                    <button data-category="motivation">
+
+                        🔥 Motivation
+
+                    </button>
+
+
+                    <button data-category="success">
+
+                        🏆 Success
+
+                    </button>
+
+
+                    <button data-category="life">
+
+                        🌱 Life
+
+                    </button>
+
+
+                    <button data-category="love">
+
+                        ❤️ Love
+
+                    </button>
+
+
+                    <button data-category="friendship">
+
+                        🤝 Friendship
+
+                    </button>
+
+
+                    <button data-category="wisdom">
+
+                        🧠 Wisdom
+
+                    </button>
+
+
+                    <button data-category="funny">
+
+                        😂 Funny
+
+                    </button>
+
+
+                    <button data-category="programming">
+
+                        💻 Programming
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAVORITES -->
+
+            <a href="#favorites" class="nav-link">
+
+                <i class="ri-heart-3-line"></i>
+
+                Favorites
+
+                <span class="favorite-count">
+                    0
+                </span>
+
+            </a>
+
+
+
+            <!-- HISTORY -->
+
+            <a href="#history" class="nav-link">
+
+                <i class="ri-history-line"></i>
+
+                History
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- RIGHT ACTIONS -->
+
+        <div class="nav-actions">
+
+
+            <button class="nav-icon" id="searchButton">
+
+                <i class="ri-search-line"></i>
+
+            </button>
+
+
+            <button class="nav-icon" id="themeButton">
+
+                <i class="ri-moon-line"></i>
+
+            </button>
+
+
+            <button class="mobile-menu" id="mobileMenu">
+
+                <i class="ri-menu-line"></i>
+
+            </button>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+                    SEARCH
+===================================================== -->
+
+    <div class="search-panel" id="searchPanel">
+
+
+        <div class="search-box">
+
+
+            <i class="ri-search-line"></i>
+
+
+            <input type="text" id="searchInput" placeholder="Search quote or author...">
+
+
+            <button id="closeSearch">
+
+                <i class="ri-close-line"></i>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+                    HOME
+===================================================== -->
+
+    <main id="home">
+
+
+        <section class="hero">
+
+
+            <!-- HERO TEXT -->
+
+            <div class="hero-text">
+
+
+                <div class="small-badge">
+
+                    <i class="ri-sparkling-fill"></i>
+
+                    YOUR DAILY INSPIRATION
+
+                </div>
+
+
+                <h1>
+
+                    Words That
+
+                    <span>Inspire</span>
+
+                    Your Journey.
+
+                </h1>
+
+
+                <p>
+
+                    Discover powerful words from great minds
+                    and find inspiration for every moment of
+                    your journey.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                    QUOTE CARD
+    ================================================= -->
+
+            <div class="quote-card" id="quoteCard">
+
+
+                <!-- TOP -->
+
+                <div class="quote-header">
+
+
+                    <div class="category" id="category">
+
+                        🔥 Motivation
+
+                    </div>
+
+
+                    <button class="favorite-button" id="favoriteButton">
+
+                        <i class="ri-heart-line"></i>
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- MAIN QUOTE AREA -->
+
+                <div class="quote-main">
+
+
+                    <!-- AUTHOR IMAGE -->
+
+                    <div class="author-photo-container">
+
+
+                        <div class="photo-glow">
+
+
+                            <img id="authorImage" src="gan.jpg" alt="Quote Author">
+
+
+                        </div>
+
+
+                        <div class="author-mini">
+
+                            <span>
+                                Quote by
+                            </span>
+
+                            <strong id="authorName">
+                                Mahatma Gandhi
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- QUOTE -->
+
+                    <div class="quote-content">
+
+
+                        <div class="quote-mark">
+
+                            <i class="ri-double-quotes-l"></i>
+
+                        </div>
+
+
+                        <p id="quoteText">
+
+                            The future depends on what
+                            you do today.
+
+                        </p>
+
+
+                        <div class="quote-mark right">
+
+                            <i class="ri-double-quotes-r"></i>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                    BUTTONS
+        ================================================= -->
+
+                <div class="quote-buttons">
+
+
+                    <button class="new-quote" id="newQuote">
+
+                        <i class="ri-refresh-line"></i>
+
+                        New Quote
+
+                    </button>
+
+
+                    <button class="copy-quote" id="copyQuote">
+
+                        <i class="ri-file-copy-line"></i>
+
+                        Copy
+
+                    </button>
+
+
+                    <button class="share-quote" id="shareQuote">
+
+                        <i class="ri-share-forward-fill"></i>
+
+                        Share
+
+                    </button>
+
+
+                    <!-- AUTHOR DETAILS -->
+
+                    <button class="details-quote" id="authorDetails">
+
+                        <i class="ri-user-search-line"></i>
+
+                        Author Details
+
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="keyboard-tip">
+
+                    Press
+
+                    <kbd>SPACE</kbd>
+
+                    for a new quote
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+                    CATEGORY SECTION
+===================================================== -->
+
+        <section class="categories">
+
+
+            <div class="section-title">
+
+                <span>
+                    EXPLORE
+                </span>
+
+                <h2>
+
+                    Choose Your
+
+                    <b>Journey</b>
+
+                </h2>
+
+                <p>
+
+                    Select a category and discover quotes
+                    that match your mood.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="category-grid">
+
+
+                <button data-category="motivation">
+
+                    <span>🔥</span>
+
+                    <strong>
+                        Motivation
+                    </strong>
+
+                    <small>
+                        Push yourself
+                    </small>
+
+                </button>
+
+
+                <button data-category="success">
+
+                    <span>🏆</span>
+
+                    <strong>
+                        Success
+                    </strong>
+
+                    <small>
+                        Achieve more
+                    </small>
+
+                </button>
+
+
+                <button data-category="life">
+
+                    <span>🌱</span>
+
+                    <strong>
+                        Life
+                    </strong>
+
+                    <small>
+                        Live fully
+                    </small>
+
+                </button>
+
+
+                <button data-category="love">
+
+                    <span>❤️</span>
+
+                    <strong>
+                        Love
+                    </strong>
+
+                    <small>
+                        Feel deeply
+                    </small>
+
+                </button>
+
+
+                <button data-category="wisdom">
+
+                    <span>🧠</span>
+
+                    <strong>
+                        Wisdom
+                    </strong>
+
+                    <small>
+                        Think better
+                    </small>
+
+                </button>
+
+
+                <button data-category="programming">
+
+                    <span>💻</span>
+
+                    <strong>
+                        Programming
+                    </strong>
+
+                    <small>
+                        Code & Create
+                    </small>
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+                    FAVORITES
+===================================================== -->
+
+        <section class="saved-section" id="favorites">
+
+
+            <div class="section-title">
+
+                <span>
+                    YOUR COLLECTION
+                </span>
+
+                <h2>
+
+                    Favorite
+
+                    <b>Quotes</b>
+
+                </h2>
+
+                <p>
+
+                    Keep your most inspiring quotes here.
+
+                </p>
+
+            </div>
+
+
+            <div class="saved-list" id="favoritesList">
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+                    HISTORY
+===================================================== -->
+
+        <section class="saved-section" id="history">
+
+
+            <div class="section-title">
+
+                <span>
+                    YOUR JOURNEY
+                </span>
+
+                <h2>
+
+                    Quote
+
+                    <b>History</b>
+
+                </h2>
+
+                <p>
+
+                    Your recently viewed quotes.
+
+                </p>
+
+            </div>
+
+
+            <div class="saved-list" id="historyList">
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+                AUTHOR DETAILS MODAL
+===================================================== -->
+
+    <div class="modal-overlay" id="authorModal">
+
+
+        <div class="author-modal">
+
+
+            <button class="modal-close" id="closeModal">
+
+                <i class="ri-close-line"></i>
+
+            </button>
+
+
+
+            <!-- AUTHOR IMAGE -->
+
+            <div class="modal-photo">
+
+                <img id="modalAuthorImage" src="" alt="Author">
+
+            </div>
+
+
+
+            <!-- AUTHOR INFO -->
+
+            <div class="modal-info">
+
+
+                <span class="modal-category" id="modalCategory">
+
+                    MOTIVATION
+
+                </span>
+
+
+                <h2 id="modalAuthorName">
+
+                    Mahatma Gandhi
+
+                </h2>
+
+
+                <p class="author-description" id="modalDescription">
+
+                    Indian lawyer, anti-colonial nationalist
+                    and political ethicist.
+
+                </p>
+
+
+
+                <!-- DETAILS GRID -->
+
+                <div class="author-details-grid">
+
+
+                    <div>
+
+                        <i class="ri-calendar-line"></i>
+
+                        <span>Born</span>
+
+                        <strong id="modalBorn">
+                            1869
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="ri-map-pin-line"></i>
+
+                        <span>Nationality</span>
+
+                        <strong id="modalNationality">
+                            Indian
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="ri-briefcase-line"></i>
+
+                        <span>Profession</span>
+
+                        <strong id="modalProfession">
+                            Leader
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="ri-star-line"></i>
+
+                        <span>Known For</span>
+
+                        <strong id="modalKnownFor">
+                            Nonviolence
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FAMOUS QUOTE -->
+
+                <div class="famous-quote">
+
+
+                    <i class="ri-double-quotes-l"></i>
+
+
+                    <p id="modalQuote">
+
+                        The future depends on what
+                        you do today.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+                    TOAST
+===================================================== -->
+
+    <div class="toast" id="toast">
+
+
+        <i class="ri-checkbox-circle-fill"></i>
+
+
+        <span id="toastMessage">
+
+            Done!
+
+        </span>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+                    FOOTER
+===================================================== -->
+
+    <footer>
+
+
+        <div class="footer-logo">
+
+            <i class="ri-book-3-fill"></i>
+
+            QuoteJourney
+
+        </div>
+
+
+        <p>
+
+            Find inspiration. Create your journey.
+
+        </p>
+
+
+        <div class="social-icons">
+
+
+            <a href="#">
+
+                <i class="ri-github-fill"></i>
+
+            </a>
+
+
+            <a href="#">
+
+                <i class="ri-instagram-line"></i>
+
+            </a>
+
+
+            <a href="#">
+
+                <i class="ri-linkedin-fill"></i>
+
+            </a>
+
+
+        </div>
+
+
+        <small>
+
+            © 2026 QuoteJourney
+
+        </small>
+
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
